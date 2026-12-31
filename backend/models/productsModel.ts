@@ -2,6 +2,7 @@ import mongoose,{Schema,Document} from "mongoose";
 
 interface IProduct extends Document{
     name:string;
+    description:string,
     discountBadge?:number;
     image:string;
     ratingCount?:number;
@@ -13,6 +14,9 @@ const productSchema=new Schema<IProduct>({
 name:{
     type:String,
     required:true,
+},
+description:{
+    type:String
 },
 discountBadge:{
     type:Number,

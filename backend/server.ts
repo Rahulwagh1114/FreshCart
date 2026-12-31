@@ -5,13 +5,14 @@ import express from "express";
 import mongoose from "mongoose";
 import "dotenv/config";
 import cors, {CorsOptions} from "cors";
+import productRoutes from "./routes/productsRoute.ts";
 const app=express();
 
 const port=Number(process.env.PORT)||8080;
 
+
 const allowedOrigins:string[] = [
-  "http://localhost:5173",
-  "https://freshCart-murex.vercel.app",
+  "http://localhost:3000",
 ];
 
     const corsOptions:CorsOptions={
@@ -24,6 +25,12 @@ const allowedOrigins:string[] = [
         credentials:true,
     }
     
+
+app.use(cors(corsOptions));
+app.use(express.json());
+
+app.use("/api/freshCart", productRoutes);
+
 
 async function mongoDb(){
     try{
